@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prototipe simulasi pengajuan pembiayaan kendaraan secara digital" />
+  <title>FinGo - Digital Financing Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div>
+        <strong>FinGo</strong>
+        <span>Digital Financing Simulation</span>
+      </div>
+    </div>
+    <nav aria-label="Navigasi utama">
+      <button class="nav-link active" data-view="apply">Pengajuan</button>
+      <button class="nav-link" data-view="track">Cek Status</button>
+      <button class="nav-link" data-view="admin">Sejarah Pengajuan</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="applyView" class="view active" aria-labelledby="applyTitle">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Pembiayaan kendaraan lebih mudah</p>
+          <h1 id="applyTitle">Ajukan pembiayaan secara online</h1>
+          <p>Isi data, lihat simulasi angsuran, kirim pengajuan, dan pantau statusnya dalam satu aplikasi.</p>
+        </div>
+        <div class="hero-card">
+          <span>Estimasi waktu pengisian</span>
+          <strong>5–8 menit</strong>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="stepper" aria-label="Tahapan pengajuan">
+          <button class="step active" data-step="1"><span>1</span><div><strong>Data Nasabah</strong><small>Identitas dan pekerjaan</small></div></button>
+          <button class="step" data-step="2"><span>2</span><div><strong>Data Kendaraan</strong><small>Objek pembiayaan</small></div></button>
+          <button class="step" data-step="3"><span>3</span><div><strong>Pembiayaan</strong><small>DP, tenor, simulasi</small></div></button>
+          <button class="step" data-step="4"><span>4</span><div><strong>Konfirmasi</strong><small>Periksa dan kirim</small></div></button>
+        </aside>
+
+        <form id="applicationForm" class="form-card" novalidate>
+          <div class="form-step active" data-panel="1">
+            <div class="section-heading"><div><p class="eyebrow">Langkah 1 dari 4</p><h2>Data nasabah</h2></div><span class="badge">Wajib</span></div>
+            <div class="grid two">
+              <label>Nama lengkap<input name="fullName" type="text" maxlength="150" autocomplete="name" required placeholder="Sesuai identitas" /><span class="error"></span></label>
+              <label>NIK<input name="nik" type="text" inputmode="numeric" maxlength="16" required placeholder="16 digit" /><span class="error"></span></label>
+              <label>Tanggal lahir<input name="birthDate" type="date" required /><span class="error"></span></label>
+              <label>Nomor handphone<input name="phone" type="tel" maxlength="16" required placeholder="08xxxxxxxxxx" /><span class="error"></span></label>
+              <label>Email<input name="email" type="email" maxlength="254" required placeholder="nama@email.com" /><span class="error"></span></label>
+              <label>Status pekerjaan<select name="employmentType" required><option value="">Pilih status</option><option value="KARYAWAN">Karyawan</option><option value="WIRAUSAHA">Wirausaha</option><option value="PROFESSIONAL">Profesional</option></select><span class="error"></span></label>
+              <label>Penghasilan per bulan<div class="money-input"><span>Rp</span><input name="monthlyIncome" type="number" min="1000000" step="100000" required placeholder="10000000" /></div><span class="error"></span></label>
+              <label>Domisili<input name="domicile" type="text" maxlength="100" required placeholder="Kota/Kabupaten" /><span class="error"></span></label>
+            </div>
+          </div>
+
+          <div class="form-step" data-panel="2">
+            <div class="section-heading"><div><p class="eyebrow">Langkah 2 dari 4</p><h2>Data kendaraan</h2></div><span class="badge">Objek pembiayaan</span></div>
+            <div class="grid two">
+              <label>Jenis kendaraan<select name="vehicleType" required><option value="">Pilih jenis</option><option value="MOBIL">Mobil</option><option value="MOTOR">Sepeda motor</option></select><span class="error"></span></label>
+              <label>Kondisi kendaraan<select name="vehicleCondition" required><option value="">Pilih kondisi</option><option value="BARU">Baru</option><option value="BEKAS">Bekas</option></select><span class="error"></span></label>
+              <label>Merek<input name="brand" type="text" maxlength="80" required placeholder="Contoh: Toyota" /><span class="error"></span></label>
+              <label>Model / tipe<input name="model" type="text" maxlength="100" required placeholder="Contoh: Avanza G CVT" /><span class="error"></span></label>
+              <label>Tahun kendaraan<input name="manufactureYear" type="number" min="2015" max="2027" required placeholder="2026" /><span class="error"></span></label>
+              <label>Dealer / showroom<input name="dealerName" type="text" maxlength="150" required placeholder="Nama dealer" /><span class="error"></span></label>
+              <label class="span-two">Harga OTR<div class="money-input"><span>Rp</span><input name="otrPrice" type="number" min="5000000" step="100000" required placeholder="300000000" /></div><span class="error"></span></label>
+            </div>
+          </div>
+
+          <div class="form-step" data-panel="3">
+            <div class="section-heading"><div><p class="eyebrow">Langkah 3 dari 4</p><h2>Rencana pembiayaan</h2></div><span class="badge">Simulasi</span></div>
+            <div class="grid two">
+              <label>Uang muka (DP)<div class="money-input"><span>Rp</span><input name="downPayment" type="number" min="0" step="100000" required placeholder="60000000" /></div><span class="helper">Minimal 20% dari harga OTR untuk simulasi ini.</span><span class="error"></span></label>
+              <label>Tenor<select name="tenorMonths" required><option value="">Pilih tenor</option><option value="12">12 bulan</option><option value="24">24 bulan</option><option value="36">36 bulan</option><option value="48">48 bulan</option><option value="60">60 bulan</option></select><span class="error"></span></label>
+            </div>
+            <div class="simulation-card" aria-live="polite">
+              <div><span>Harga kendaraan</span><strong id="simOtr">Rp0</strong></div>
+              <div><span>Uang muka</span><strong id="simDp">Rp0</strong></div>
+              <div><span>Pokok pembiayaan</span><strong id="simPrincipal">Rp0</strong></div>
+              <div><span>Estimasi angsuran/bulan</span><strong id="simInstallment">Rp0</strong></div>
+              <p>Menggunakan bunga flat simulasi 9,5% per tahun. Nilai final mengikuti hasil analisis dan kebijakan perusahaan.</p>
+            </div>
+          </div>
+
+          <div class="form-step" data-panel="4">
+            <div class="section-heading"><div><p class="eyebrow">Langkah 4 dari 4</p><h2>Konfirmasi pengajuan</h2></div><span class="badge success">Siap dikirim</span></div>
+            <div id="reviewSummary" class="review-grid"></div>
+            <label class="check-row"><input name="consent" type="checkbox" required /><span>Saya menyatakan data yang diberikan benar dan menyetujui penggunaan data untuk proses pengajuan, verifikasi, dan analisis pembiayaan.</span></label>
+            <span class="error consent-error"></span>
+            <div class="notice"><strong>Catatan prototipe:</strong> Dokumen fisik tidak diunggah. Sistem hanya menyimulasikan metadata pengajuan pada localStorage browser dan dapat mengekspor data menjadi file JSON.</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="prevBtn" class="btn secondary" hidden>Kembali</button>
+            <div class="action-right">
+              <button type="button" id="saveDraftBtn" class="btn ghost">Simpan Draft</button>
+              <button type="button" id="nextBtn" class="btn primary">Lanjutkan</button>
+              <button type="submit" id="submitBtn" class="btn primary" hidden>Kirim Pengajuan</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="trackView" class="view" aria-labelledby="trackTitle">
+      <div class="page-heading"><p class="eyebrow">Pelacakan mandiri</p><h1 id="trackTitle">Cek status pengajuan</h1><p>Masukkan nomor pengajuan dan 4 digit terakhir NIK.</p></div>
+      <div class="track-layout">
+        <form id="trackingForm" class="form-card compact" novalidate>
+          <label>Nomor pengajuan<input name="applicationNo" type="text" required placeholder="DFA-20260721-XXXX" /><span class="error"></span></label>
+          <label>4 digit terakhir NIK<input name="nikLast4" type="text" maxlength="4" inputmode="numeric" required placeholder="1234" /><span class="error"></span></label>
+          <button class="btn primary" type="submit">Cari Pengajuan</button>
+        </form>
+        <div id="trackingResult" class="result-card empty"><div class="empty-icon">⌕</div><h3>Belum ada pencarian</h3><p>Status pengajuan akan ditampilkan di sini.</p></div>
+      </div>
+    </section>
+
+    <section id="adminView" class="view" aria-labelledby="adminTitle">
+      <div class="page-heading inline"><div><p class="eyebrow">Sejarah Pengajuan</p><h1 id="adminTitle">Daftar pengajuan tersimpan</h1><p>Data hanya berada pada browser ini.</p></div><div class="toolbar"><button id="exportBtn" class="btn secondary">Ekspor JSON</button><button id="resetBtn" class="btn danger">Hapus Data Demo</button></div></div>
+      <div class="stats" id="adminStats"></div>
+      <div class="table-card"><div class="table-scroll"><table><thead><tr><th>No. Pengajuan</th><th>Nasabah</th><th>Kendaraan</th><th>Nilai Pembiayaan</th><th>Status</th><th>Diperbarui</th><th>Aksi</th></tr></thead><tbody id="adminTableBody"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <div id="successModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="successTitle" hidden>
+    <div class="modal-card">
+      <div class="success-icon">✓</div>
+      <h2 id="successTitle">Pengajuan berhasil dikirim</h2>
+      <p>Nomor pengajuan Anda:</p>
+      <strong id="successApplicationNo" class="application-no"></strong>
+      <p class="muted">Simpan nomor tersebut untuk melakukan pelacakan status.</p>
+      <div class="modal-actions"><button id="downloadJsonBtn" class="btn secondary">Unduh JSON</button><button id="closeModalBtn" class="btn primary">Selesai</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "applicationNo": "DFA-20260721-0001",
+  "status": "SUBMITTED",
+  "customer": {
+    "fullName": "Sample Customer",
+    "nik": "3170000000001234",
+    "birthDate": "1992-04-15",
+    "phone": "081234567890",
+    "email": "sample@example.com",
+    "employmentType": "KARYAWAN",
+    "monthlyIncome": 15000000,
+    "domicile": "Jakarta"
+  },
+  "vehicle": {
+    "vehicleType": "MOBIL",
+    "condition": "BARU",
+    "brand": "Toyota",
+    "model": "Avanza G CVT",
+    "manufactureYear": 2026,
+    "dealerName": "Sample Dealer",
+    "otrPrice": 300000000
+  },
+  "financing": {
+    "downPayment": 60000000,
+    "tenorMonths": 48,
+    "principal": 240000000,
+    "annualFlatRate": 0.095,
+    "indicativeMonthlyInstallment": 6900000
+  }
+}
